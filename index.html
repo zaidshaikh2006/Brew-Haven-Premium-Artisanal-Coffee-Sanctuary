@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Brew Haven - Experience the art of premium dark-roasted craft coffee and artisanal pastries in a luxury dark-themed sanctuary.">
+    <title>Brew Haven | Premium Artisanal Coffee Sanctuary</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#C5A880',
+                            light: '#E2D4BF',
+                            dark: '#9E8056'
+                        },
+                        coffee: {
+                            950: '#070504',
+                            900: '#0E0B09',
+                            850: '#120E0B',
+                            800: '#171310',
+                            700: '#231D19',
+                            600: '#2E2621',
+                            500: '#3D332C'
+                        }
+                    },
+                    fontFamily: {
+                        playfair: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- AlpineJS v3 -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Modern scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0E0B09;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #231D19;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C5A880;
+        }
+
+        /* Custom premium animations/blur styles */
+        .premium-glow {
+            box-shadow: 0 0 30px rgba(197, 168, 128, 0.15);
+        }
+        .premium-border-glow {
+            border-color: rgba(197, 168, 128, 0.2);
+            transition: all 0.4s ease;
+        }
+        .premium-border-glow:hover {
+            border-color: rgba(197, 168, 128, 0.7);
+            box-shadow: 0 0 15px rgba(197, 168, 128, 0.25);
+        }
+        
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body 
+    x-data="{ 
+        mobileMenuOpen: false, 
+        activeModal: null, 
+        successToast: '',
+        showToast(msg) {
+            this.successToast = msg;
+            setTimeout(() => this.successToast = '', 4000);
+        }
+    }" 
+    class="bg-coffee-950 text-stone-100 font-sans antialiased overflow-x-hidden"
+>
+
+    <!-- Sticky Header -->
+    <header 
+        x-data="{ scrolled: false }"
+        @scroll.window="scrolled = (window.pageYOffset > 20)"
+        :class="scrolled ? 'bg-coffee-950/95 backdrop-blur-md border-b border-coffee-800/80 py-4 shadow-xl' : 'bg-transparent py-6 border-b border-transparent'"
+        class="fixed top-0 left-0 w-full z-40 transition-all duration-300"
+    >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <span class="p-2.5 bg-gradient-to-br from-primary-dark to-coffee-800 rounded-xl group-hover:scale-105 transition-transform duration-300">
+                        <i data-lucide="coffee" class="h-6 w-6 text-primary"></i>
+                    </span>
+                    <div>
+                        <span class="font-playfair text-2xl font-bold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-stone-50 to-primary-light">BREW HAVEN</span>
+                        <p class="text-[9px] tracking-[0.3em] text-primary uppercase font-bold leading-none mt-0.5">ARTISANAL ROASTERS</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#about" class="text-sm font-medium tracking-wide hover:text-primary transition-colors">About Us</a>
+                    <a href="#custom-brew" class="text-sm font-medium tracking-wide hover:text-primary transition-colors">Brew Builder</a>
+                    <a href="#featured" class="text-sm font-medium tracking-wide hover:text-primary transition-colors">Featured</a>
+                    <a href="#menu" class="text-sm font-medium tracking-wide hover:text-primary transition-colors">Menu</a>
+                    <a href="#offers" class="text-sm font-medium tracking-wide hover:text-primary transition-colors">Offers</a>
+                    <a href="#gallery" class="text-sm font-medium tracking-wide hover:text-primary transition-colors">Gallery</a>
+                    <a href="#faqs" class="text-sm font-medium tracking-wide hover:text-primary transition-colors">FAQs</a>
+                    <a href="#contact" class="text-sm font-medium tracking-wide hover:text-primary transition-colors">Location</a>
+                </nav>
+
+                <!-- CTA Actions -->
+                <div class="hidden lg:flex items-center gap-4">
+                    <button 
+                        @click="activeModal = 'reserve'" 
+                        class="px-5 py-2.5 rounded-full border border-primary/40 hover:border-primary text-primary hover:text-white hover:bg-primary/10 text-sm font-semibold transition-all duration-300 tracking-wide"
+                    >
+                        Book Table
+                    </button>
+                    <button 
+                        @click="activeModal = 'order-ahead'"
+                        class="px-5 py-2.5 rounded-full bg-gradient-to-r from-primary to-primary-dark hover:from-primary-light hover:to-primary text-coffee-950 font-bold text-sm tracking-wide transition-all duration-300 shadow-lg shadow-primary/20 hover:shadow-primary/40"
+                    >
+                        Order Ahead
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button 
+                    @click="mobileMenuOpen = !mobileMenuOpen"
+                    class="lg:hidden p-2 rounded-lg hover:bg-coffee-800 text-stone-200 focus:outline-none"
+                    aria-label="Toggle menu"
+                >
+                    <i data-lucide="menu" x-show="!mobileMenuOpen" class="h-6 w-6"></i>
+                    <i data-lucide="x" x-show="mobileMenuOpen" class="h-6 w-6" x-cloak></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Panel -->
+        <div 
+            x-show="mobileMenuOpen" 
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 -translate-y-4"
+            x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 -translate-y-4"
+            class="lg:hidden bg-coffee-900 border-b border-coffee-800"
+            x-cloak
+        >
+            <div class="px-4 pt-2 pb-6 space-y-3">
+                <a href="#about" @click="mobileMenuOpen = false" class="block px-3 py-2.5 rounded-lg hover:bg-coffee-800 hover:text-primary font-medium transition">About Us</a>
+                <a href="#custom-brew" @click="mobileMenuOpen = false" class="block px-3 py-2.5 rounded-lg hover:bg-coffee-800 hover:text-primary font-medium transition">Brew Builder</a>
+                <a href="#featured" @click="mobileMenuOpen = false" class="block px-3 py-2.5 rounded-lg hover:bg-coffee-800 hover:text-primary font-medium transition">Featured</a>
+                <a href="#menu" @click="mobileMenuOpen = false" class="block px-3 py-2.5 rounded-lg hover:bg-coffee-800 hover:text-primary font-medium transition">Our Menu</a>
+                <a href="#offers" @click="mobileMenuOpen = false" class="block px-3 py-2.5 rounded-lg hover:bg-coffee-800 hover:text-primary font-medium transition">Special Offers</a>
+                <a href="#gallery" @click="mobileMenuOpen = false" class="block px-3 py-2.5 rounded-lg hover:bg-coffee-800 hover:text-primary font-medium transition">Gallery</a>
+                <a href="#faqs" @click="mobileMenuOpen = false" class="block px-3 py-2.5 rounded-lg hover:bg-coffee-800 hover:text-primary font-medium transition">FAQs</a>
+                <a href="#contact" @click="mobileMenuOpen = false" class="block px-3 py-2.5 rounded-lg hover:bg-coffee-800 hover:text-primary font-medium transition">Location</a>
+                
+                <div class="pt-4 border-t border-coffee-800 flex flex-col gap-3">
+                    <button 
+                        @click="activeModal = 'reserve'; mobileMenuOpen = false" 
+                        class="w-full text-center py-3 rounded-xl border border-primary/50 text-primary font-bold hover:bg-primary/10 transition"
+                    >
+                        Book a Table
+                    </button>
+                    <button 
+                        @click="activeModal = 'order-ahead'; mobileMenuOpen = false"
+                        class="w-full text-center py-3 rounded-xl bg-primary text-coffee-950 font-extrabold hover:bg-primary-light transition shadow-lg shadow-primary/10"
+                    >
+                        Order Ahead
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-coffee-850 via-coffee-950 to-coffee-950">
+        <!-- Abstract glowing blur backdrops -->
+        <div class="absolute top-1/4 left-1/10 w-96 h-96 bg-primary/5 rounded-full filter blur-[100px] animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-1/10 w-96 h-96 bg-primary/10 rounded-full filter blur-[120px] animate-pulse-slow"></div>
+
+        <!-- Dark textured overlay -->
+        <div class="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-overlay" style="background-image: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1920&q=80')"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-coffee-950 via-coffee-950/70 to-transparent"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 z-10 text-center">
+            <!-- Accent golden leaf/icon -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-coffee-900/80 backdrop-blur border border-primary/20 rounded-full mb-6">
+                <i data-lucide="sparkles" class="h-4 w-4 text-primary animate-spin-slow"></i>
+                <span class="text-xs uppercase tracking-[0.2em] text-primary-light font-bold">Voted Best Specialty Café 2026</span>
+            </div>
+
+            <!-- Main Slogans -->
+            <h1 class="font-playfair text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-tight max-w-5xl mx-auto text-stone-50">
+                Crafting Moments of <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">Pure Espresso Sanctuary</span>
+            </h1>
+            
+            <p class="mt-6 text-lg sm:text-xl text-stone-300 max-w-2xl mx-auto font-light leading-relaxed">
+                Step into a premium environment designed for connoisseurs. Every single batch is responsibly sourced, micro-roasted in-house, and meticulously pulled by expert hands.
+            </p>
+
+            <!-- Buttons Grid -->
+            <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-primary hover:bg-primary-light text-coffee-950 font-extrabold text-base tracking-wider transition-all duration-300 transform hover:-translate-y-0.5 shadow-xl shadow-primary/20 hover:shadow-primary/30 flex items-center justify-center gap-2">
+                    <span>Explore Our Craft Menu</span>
+                    <i data-lucide="arrow-right" class="h-5 w-5"></i>
+                </a>
+                <button @click="activeModal = 'reserve'" class="w-full sm:w-auto px-8 py-4 rounded-full border border-primary/40 hover:border-primary text-stone-100 hover:text-white bg-coffee-900/50 hover:bg-primary/10 font-bold text-base tracking-wider transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                    <i data-lucide="calendar" class="h-5 w-5 text-primary"></i>
+                    <span>Secure Reservation</span>
+                </button>
+            </div>
+
+            <!-- Features Highlights -->
+            <div class="mt-16 sm:mt-24 grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto text-left border-t border-coffee-800/60 pt-10">
+                <div class="flex items-start gap-3">
+                    <i data-lucide="bean" class="h-6 w-6 text-primary flex-shrink-0 mt-0.5"></i>
+                    <div>
+                        <h4 class="font-playfair text-lg font-bold text-stone-200">Single Origin</h4>
+                        <p class="text-xs text-stone-400 mt-1">Direct-trade, organically grown exotic beans.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i data-lucide="flame" class="h-6 w-6 text-primary flex-shrink-0 mt-0.5"></i>
+                    <div>
+                        <h4 class="font-playfair text-lg font-bold text-stone-200">In-House MicroRoast</h4>
+                        <p class="text-xs text-stone-400 mt-1">Perfectly tempered daily batches.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i data-lucide="award" class="h-6 w-6 text-primary flex-shrink-0 mt-0.5"></i>
+                    <div>
+                        <h4 class="font-playfair text-lg font-bold text-stone-200">SCA Certified</h4>
+                        <p class="text-xs text-stone-400 mt-1">Award-winning elite barista team.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i data-lucide="wifi" class="h-6 w-6 text-primary flex-shrink-0 mt-0.5"></i>
+                    <div>
+                        <h4 class="font-playfair text-lg font-bold text-stone-200">Creative Haven</h4>
+                        <p class="text-xs text-stone-400 mt-1">Gigabit internet, cozy leather study zones.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-24 bg-coffee-900 border-y border-coffee-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Graphic Stack -->
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-2/3 h-full border-2 border-primary/20 rounded-2xl -z-10"></div>
+                    <img 
+                        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" 
+                        alt="Brew Haven Crafting" 
+                        class="rounded-2xl shadow-2xl premium-glow object-cover w-full h-[450px]"
+                    >
+                    <!-- Small badge graphic -->
+                    <div class="absolute -bottom-6 -right-6 bg-coffee-800 border border-primary/30 p-5 rounded-2xl flex items-center gap-4 max-w-xs shadow-2xl">
+                        <div class="p-3 bg-primary/10 rounded-xl text-primary">
+                            <i data-lucide="hourglass" class="h-6 w-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-stone-400 uppercase tracking-wider font-semibold">Decades of Practice</p>
+                            <h5 class="text-base font-bold text-stone-200 mt-0.5">15+ Master Roasters</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Block -->
+                <div class="flex flex-col justify-center">
+                    <span class="text-xs uppercase tracking-[0.3em] text-primary font-bold">The Sanctuary Story</span>
+                    <h2 class="font-playfair text-3xl sm:text-5xl font-bold tracking-tight text-stone-50 mt-3 leading-tight">
+                        Cultivating the Purest Connection to the Bean
+                    </h2>
+                    <p class="mt-6 text-stone-300 leading-relaxed font-light">
+                        Brew Haven is not simply a café; it is an aesthetic refuge. Founded by three baristas with a shared obsession with espresso mechanics, we designed this dark, peaceful space as a workspace and retreat.
+                    </p>
+                    <p class="mt-4 text-stone-300 leading-relaxed font-light">
+                        We travel to isolated elevations in Ethiopia, Colombia, and Sumatra annually to buy direct micro-lots from farmers. Back home, our roastery profiles each bean to unlock caramelized sugars, delicate stone-fruits, and buttery body.
+                    </p>
+
+                    <!-- Core highlights & Numbers grid -->
+                    <div class="mt-10 grid grid-cols-3 gap-6 border-t border-coffee-850 pt-8">
+                        <div>
+                            <span class="font-playfair text-3xl sm:text-4xl font-bold text-primary">100%</span>
+                            <p class="text-xs text-stone-400 mt-1 uppercase tracking-wider">Direct Sourced</p>
+                        </div>
+                        <div>
+                            <span class="font-playfair text-3xl sm:text-4xl font-bold text-primary">28k+</span>
+                            <p class="text-xs text-stone-400 mt-1 uppercase tracking-wider">Cups Crafted</p>
+                        </div>
+                        <div>
+                            <span class="font-playfair text-3xl sm:text-4xl font-bold text-primary">98%</span>
+                            <p class="text-xs text-stone-400 mt-1 uppercase tracking-wider">Happy Reviews</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Custom Brew Builder widget -->
+    <section id="custom-brew" class="py-24 bg-coffee-950 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-coffee-900/40 via-transparent to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.3em] text-primary font-bold">Interactive Experience</span>
+                <h2 class="font-playfair text-3xl sm:text-5xl font-bold tracking-tight text-stone-50 mt-3">
+                    Craft Your Custom Brew
+                </h2>
+                <p class="text-stone-400 mt-4">
+                    Play with our digital barista station to build your customized beverage profile. See recipe specifics instantly and lock in your order code.
+                </p>
+            </div>
+
+            <!-- Interactive App Grid -->
+            <div 
+                x-data="{ 
+                    size: 'Grande',
+                    bean: 'Ethiopia Yirgacheffe (Light/Floral)',
+                    milk: 'Oat Milk',
+                    sweetener: 'None',
+                    strength: 2,
+                    price() {
+                        let base = 4.50;
+                        if (this.size === 'Grande') base += 0.80;
+                        if (this.size === 'Venti') base += 1.50;
+                        if (this.milk !== 'Whole Milk') base += 0.60;
+                        base += (this.strength - 2) * 0.50;
+                        return base.toFixed(2);
+                    }
+                }" 
+                class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
+            >
+                <!-- Controls Panel -->
+                <div class="lg:col-span-7 bg-coffee-900 border border-coffee-800 p-6 sm:p-8 rounded-2xl flex flex-col justify-between">
+                    <div class="space-y-8">
+                        <!-- Step 1: Cup Size -->
+                        <div>
+                            <label class="block text-sm font-semibold text-stone-300 uppercase tracking-wider mb-3">1. Select Cup Size</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <button 
+                                    @click="size = 'Tall'" 
+                                    :class="size === 'Tall' ? 'border-primary bg-primary/10 text-primary' : 'border-coffee-700 hover:border-coffee-600 bg-coffee-950 text-stone-400'"
+                                    class="py-3 px-4 border rounded-xl font-medium text-sm transition flex flex-col items-center gap-1.5 animate-pulse-once"
+                                >
+                                    <i data-lucide="cup-soda" class="h-4 w-4"></i>
+                                    <span>Tall (12oz)</span>
+                                </button>
+                                <button 
+                                    @click="size = 'Grande'" 
+                                    :class="size === 'Grande' ? 'border-primary bg-primary/10 text-primary' : 'border-coffee-700 hover:border-coffee-600 bg-coffee-950 text-stone-400'"
+                                    class="py-3 px-4 border rounded-xl font-medium text-sm transition flex flex-col items-center gap-1.5"
+                                >
+                                    <i data-lucide="cup-soda" class="h-5 w-5"></i>
+                                    <span>Grande (16oz)</span>
+                                </button>
+                                <button 
+                                    @click="size = 'Venti'" 
+                                    :class="size === 'Venti' ? 'border-primary bg-primary/10 text-primary' : 'border-coffee-700 hover:border-coffee-600 bg-coffee-950 text-stone-400'"
+                                    class="py-3 px-4 border rounded-xl font-medium text-sm transition flex flex-col items-center gap-1.5"
+                                >
+                                    <i data-lucide="cup-soda" class="h-6 w-6"></i>
+                                    <span>Venti (20oz)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Bean Origins -->
+                        <div>
+                            <label class="block text-sm font-semibold text-stone-300 uppercase tracking-wider mb-3">2. Single-Origin Roast</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-3 p-3.5 bg-coffee-950 hover:bg-coffee-950/80 border border-coffee-850 rounded-xl cursor-pointer transition">
+                                    <input type="radio" name="bean" value="Ethiopia Yirgacheffe (Light/Floral)" x-model="bean" class="accent-primary h-4.5 w-4.5">
+                                    <div class="text-left">
+                                        <p class="text-sm font-semibold text-stone-200">Ethiopia Yirgacheffe</p>
+                                        <p class="text-xs text-stone-400">Light roast with tasting notes of jasmine tea, peach, & wild honey.</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-3 p-3.5 bg-coffee-950 hover:bg-coffee-950/80 border border-coffee-850 rounded-xl cursor-pointer transition">
+                                    <input type="radio" name="bean" value="Guatemala Huehuetenango (Medium/Rich)" x-model="bean" class="accent-primary h-4.5 w-4.5">
+                                    <div class="text-left">
+                                        <p class="text-sm font-semibold text-stone-200">Guatemala Huehuetenango</p>
+                                        <p class="text-xs text-stone-400">Medium roast displaying toasted pecan, dark cocoa, & brown sugar.</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-3 p-3.5 bg-coffee-950 hover:bg-coffee-950/80 border border-coffee-850 rounded-xl cursor-pointer transition">
+                                    <input type="radio" name="bean" value="Sumatran Mandheling (Dark/Spicy)" x-model="bean" class="accent-primary h-4.5 w-4.5">
+                                    <div class="text-left">
+                                        <p class="text-sm font-semibold text-stone-200">Sumatran Mandheling</p>
+                                        <p class="text-xs text-stone-400">Dark roast evoking bold cedar wood, complex spice, & heavy syrup.</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Milk Base -->
+                        <div>
+                            <label class="block text-sm font-semibold text-stone-300 uppercase tracking-wider mb-3">3. Milk Alternative</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                <template x-for="item in ['Whole Milk', 'Oat Milk', 'Almond Milk', 'Coconut Milk']" :key="item">
+                                    <button 
+                                        @click="milk = item" 
+                                        :class="milk === item ? 'border-primary bg-primary/10 text-primary' : 'border-coffee-700 bg-coffee-950 text-stone-400'"
+                                        class="py-2.5 px-2 rounded-xl text-xs font-semibold text-center transition border"
+                                        x-text="item"
+                                    ></button>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Double Shot Multiplier -->
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <label class="block text-sm font-semibold text-stone-300 uppercase tracking-wider">4. Espresso Shot Intensity</label>
+                                <span class="text-primary font-bold text-sm" x-text="strength + ' Shots'"></span>
+                            </div>
+                            <input 
+                                type="range" 
+                                min="1" 
+                                max="4" 
+                                x-model="strength" 
+                                class="w-full accent-primary bg-coffee-950 rounded-lg cursor-pointer h-2.5"
+                            >
+                            <div class="flex justify-between text-[10px] text-stone-500 font-bold px-1 mt-1">
+                                <span>1 SHOT (LIGHT)</span>
+                                <span>2 SHOTS (BALANCED)</span>
+                                <span>3 SHOTS (STRONG)</span>
+                                <span>4 SHOTS (PRO)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview / Receipt Display Panel -->
+                <div class="lg:col-span-5 bg-gradient-to-b from-coffee-900 to-coffee-800 border border-primary/20 rounded-2xl p-6 sm:p-8 flex flex-col justify-between premium-glow relative overflow-hidden">
+                    <div class="absolute -top-12 -right-12 w-32 h-32 bg-primary/10 rounded-full blur-2xl"></div>
+                    
+                    <div>
+                        <!-- Animated steaming coffee visualization using CSS effects -->
+                        <div class="flex flex-col items-center py-6">
+                            <div class="relative">
+                                <!-- Steam Waves -->
+                                <div class="absolute -top-8 left-1/2 -translate-x-1/2 flex gap-1.5 opacity-60">
+                                    <span class="w-1.5 h-6 bg-primary/50 rounded-full animate-float" style="animation-delay: 0s;"></span>
+                                    <span class="w-1.5 h-8 bg-primary/70 rounded-full animate-float" style="animation-delay: 0.3s;"></span>
+                                    <span class="w-1.5 h-6 bg-primary/50 rounded-full animate-float" style="animation-delay: 0.6s;"></span>
+                                </div>
+                                <!-- Cup outline in golden theme -->
+                                <div class="w-24 h-20 border-4 border-primary rounded-b-3xl relative mt-4">
+                                    <!-- Handle -->
+                                    <div class="absolute right-[-18px] top-3 w-5 h-10 border-4 border-l-0 border-primary rounded-r-full"></div>
+                                    <!-- Coffee Filling Liquid Inside -->
+                                    <div 
+                                        :style="`height: ${Math.min(strength * 22, 90)}%`"
+                                        class="absolute bottom-1.5 left-1 right-1 bg-gradient-to-t from-amber-950 to-[#6E543D] rounded-b-2xl transition-all duration-500"
+                                    ></div>
+                                </div>
+                            </div>
+                            <p class="text-xs text-primary font-bold uppercase tracking-widest mt-6">Interactive Recipe Live Preview</p>
+                        </div>
+
+                        <hr class="border-coffee-700/60 my-5">
+
+                        <!-- Recipe summary stats -->
+                        <div class="space-y-3.5">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-stone-400">Cup Dimension:</span>
+                                <span class="font-bold text-stone-200" x-text="size"></span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-stone-400">Selected Bean:</span>
+                                <span class="font-bold text-stone-200 text-right max-w-[200px]" x-text="bean.split(' ')[0]"></span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-stone-400">Milk Alternative:</span>
+                                <span class="font-bold text-stone-200" x-text="milk"></span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-stone-400">Espresso Volume:</span>
+                                <span class="font-bold text-stone-200" x-text="strength + ' Shots'"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <div class="flex items-baseline justify-between bg-coffee-950/80 p-4 rounded-xl border border-coffee-700 mb-5">
+                            <span class="text-xs text-stone-400 uppercase tracking-widest font-semibold">Total Price</span>
+                            <span class="font-playfair text-3xl font-extrabold text-primary" x-text="'$' + price()"></span>
+                        </div>
+
+                        <button 
+                            @click="showToast('Custom ' + size + ' Coffee with ' + milk + ' added to your order ahead tray!');"
+                            class="w-full py-4 rounded-xl bg-gradient-to-r from-primary to-primary-dark hover:from-primary hover:to-primary text-coffee-950 font-extrabold text-sm tracking-widest uppercase transition-all duration-300 shadow-xl shadow-primary/20"
+                        >
+                            Lock Recipe & Queue Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Drinks Section -->
+    <section id="featured" class="py-24 bg-coffee-900 border-y border-coffee-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.3em] text-primary font-bold">House Specialties</span>
+                    <h2 class="font-playfair text-3xl sm:text-5xl font-bold tracking-tight text-stone-50 mt-3">
+                        Featured Creations
+                    </h2>
+                </div>
+                <p class="text-stone-400 max-w-md mt-4 md:mt-0">
+                    Artisanal cold infusions, hot velvets, and complex single-estate recipes created specifically by our Head Barista for this season.
+                </p>
+            </div>
+
+            <!-- Featured Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Drink 1 -->
+                <div 
+                    x-data="{ showFlavor: false }"
+                    class="bg-coffee-950 border border-coffee-800 rounded-2xl overflow-hidden premium-border-glow flex flex-col justify-between"
+                >
+                    <div class="relative overflow-hidden group">
+                        <img 
+                            src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80" 
+                            alt="Golden Caramel Velvet Latte" 
+                            class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-4 right-4 bg-primary text-coffee-950 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Best Seller</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-playfair text-2xl font-bold text-stone-100">Gold Honey Latte</h3>
+                            <span class="text-primary font-semibold text-lg">$6.50</span>
+                        </div>
+                        <p class="text-sm text-stone-400 mb-6">Double shot of reserve espresso blended with wild organic honey nectar and creamy steamed oat beverage.</p>
+                        
+                        <!-- Toggle flavor profile details -->
+                        <div class="border-t border-coffee-850 pt-4 flex justify-between items-center">
+                            <button @click="showFlavor = !showFlavor" class="text-xs text-primary hover:text-primary-light flex items-center gap-1">
+                                <i :class="showFlavor ? 'rotate-180' : ''" class="h-4 w-4 transform transition-transform" data-lucide="chevron-down"></i>
+                                <span x-text="showFlavor ? 'Hide Flavor Profile' : 'View Flavor Profile'"></span>
+                            </button>
+                            <button @click="activeModal = 'order-ahead'" class="p-2 bg-coffee-800 rounded-lg hover:bg-primary hover:text-coffee-950 transition">
+                                <i data-lucide="shopping-bag" class="h-4.5 w-4.5"></i>
+                            </button>
+                        </div>
+                        <div x-show="showFlavor" x-collapse class="mt-4 p-3.5 bg-coffee-900 border border-coffee-800 rounded-xl" x-cloak>
+                            <div class="grid grid-cols-3 gap-2 text-center text-[10px] uppercase font-bold text-stone-400">
+                                <div class="bg-coffee-950 p-1.5 rounded">Body<br><span class="text-primary">Medium</span></div>
+                                <div class="bg-coffee-950 p-1.5 rounded">Sweetness<br><span class="text-primary">Delicate</span></div>
+                                <div class="bg-coffee-950 p-1.5 rounded">Acid<br><span class="text-primary">Low-Citrus</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drink 2 -->
+                <div 
+                    x-data="{ showFlavor: false }"
+                    class="bg-coffee-950 border border-coffee-800 rounded-2xl overflow-hidden premium-border-glow flex flex-col justify-between"
+                >
+                    <div class="relative overflow-hidden group">
+                        <img 
+                            src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80" 
+                            alt="Smoked Rosemary Cold Brew" 
+                            class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-4 right-4 bg-primary text-coffee-950 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Signature</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-playfair text-2xl font-bold text-stone-100">Herb Rose Brew</h3>
+                            <span class="text-primary font-semibold text-lg">$6.80</span>
+                        </div>
+                        <p class="text-sm text-stone-400 mb-6">18-hour cold brew infused with organic rosemary twigs, cardamon, and premium vanilla molasses syrup.</p>
+                        
+                        <!-- Toggle flavor profile details -->
+                        <div class="border-t border-coffee-850 pt-4 flex justify-between items-center">
+                            <button @click="showFlavor = !showFlavor" class="text-xs text-primary hover:text-primary-light flex items-center gap-1">
+                                <i :class="showFlavor ? 'rotate-180' : ''" class="h-4 w-4 transform transition-transform" data-lucide="chevron-down"></i>
+                                <span x-text="showFlavor ? 'Hide Flavor Profile' : 'View Flavor Profile'"></span>
+                            </button>
+                            <button @click="activeModal = 'order-ahead'" class="p-2 bg-coffee-800 rounded-lg hover:bg-primary hover:text-coffee-950 transition">
+                                <i data-lucide="shopping-bag" class="h-4.5 w-4.5"></i>
+                            </button>
+                        </div>
+                        <div x-show="showFlavor" x-collapse class="mt-4 p-3.5 bg-coffee-900 border border-coffee-800 rounded-xl" x-cloak>
+                            <div class="grid grid-cols-3 gap-2 text-center text-[10px] uppercase font-bold text-stone-400">
+                                <div class="bg-coffee-950 p-1.5 rounded">Body<br><span class="text-primary">Heavy</span></div>
+                                <div class="bg-coffee-950 p-1.5 rounded">Sweetness<br><span class="text-primary">Subtle</span></div>
+                                <div class="bg-coffee-950 p-1.5 rounded">Acid<br><span class="text-primary">None</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drink 3 -->
+                <div 
+                    x-data="{ showFlavor: false }"
+                    class="bg-coffee-950 border border-coffee-800 rounded-2xl overflow-hidden premium-border-glow flex flex-col justify-between"
+                >
+                    <div class="relative overflow-hidden group">
+                        <img 
+                            src="https://images.unsplash.com/photo-1510972527409-cef6e4a4d64b?auto=format&fit=crop&w=600&q=80" 
+                            alt="Bourbon Maple Espresso" 
+                            class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-4 right-4 bg-primary text-coffee-950 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Limited</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-playfair text-2xl font-bold text-stone-100">Bourbon Macchiato</h3>
+                            <span class="text-primary font-semibold text-lg">$7.20</span>
+                        </div>
+                        <p class="text-sm text-stone-400 mb-6">Aged non-alcoholic oak bourbon syrup, double espresso, and milk foam sprinkled with raw brown sugar dust.</p>
+                        
+                        <!-- Toggle flavor profile details -->
+                        <div class="border-t border-coffee-850 pt-4 flex justify-between items-center">
+                            <button @click="showFlavor = !showFlavor" class="text-xs text-primary hover:text-primary-light flex items-center gap-1">
+                                <i :class="showFlavor ? 'rotate-180' : ''" class="h-4 w-4 transform transition-transform" data-lucide="chevron-down"></i>
+                                <span x-text="showFlavor ? 'Hide Flavor Profile' : 'View Flavor Profile'"></span>
+                            </button>
+                            <button @click="activeModal = 'order-ahead'" class="p-2 bg-coffee-800 rounded-lg hover:bg-primary hover:text-coffee-950 transition">
+                                <i data-lucide="shopping-bag" class="h-4.5 w-4.5"></i>
+                            </button>
+                        </div>
+                        <div x-show="showFlavor" x-collapse class="mt-4 p-3.5 bg-coffee-900 border border-coffee-800 rounded-xl" x-cloak>
+                            <div class="grid grid-cols-3 gap-2 text-center text-[10px] uppercase font-bold text-stone-400">
+                                <div class="bg-coffee-950 p-1.5 rounded">Body<br><span class="text-primary">Creamy</span></div>
+                                <div class="bg-coffee-950 p-1.5 rounded">Sweetness<br><span class="text-primary">Intense</span></div>
+                                <div class="bg-coffee-950 p-1.5 rounded">Acid<br><span class="text-primary">Vibrant</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Menu Section with Live Search & Tabs -->
+    <section id="menu" class="py-24 bg-coffee-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.3em] text-primary font-bold">House Catalog</span>
+                <h2 class="font-playfair text-3xl sm:text-5xl font-bold tracking-tight text-stone-50 mt-3">
+                    The Complete Collection
+                </h2>
+                <p class="text-stone-400 mt-4">
+                    Filter by categories or use our live database look-up to find exactly which bean, hot extraction, cold signature, or organic pastry fits your mood today.
+                </p>
+            </div>
+
+            <!-- Full Live Menu System App state -->
+            <div 
+                x-data="{ 
+                    currentTab: 'coffee', 
+                    searchQuery: '',
+                    items: [
+                        { name: 'Pure Double Espresso', desc: 'Double pull of single-estate light roast. Rich crema.', price: 4.20, category: 'coffee', popular: true },
+                        { name: 'Traditional Macchiato', desc: 'Espresso marked with velvety milk foam cushion.', price: 4.50, category: 'coffee', popular: false },
+                        { name: 'Classic Cappuccino', desc: 'Equal parts dark roast espresso, hot steamed milk, and heavy foam.', price: 5.20, category: 'coffee', popular: false },
+                        { name: 'House Flat White', desc: 'Micro-foamed flat hot milk pulled through robust ristretto shot.', price: 5.50, category: 'coffee', popular: true },
+                        { name: 'Vanilla Caramel Latte', desc: 'Gourmet salted caramel vanilla bean infusion with classic espresso.', price: 5.80, category: 'coffee', popular: false },
+                        { name: 'Affogato al Caffè', desc: 'Silky double espresso poured over organic vanilla gelato scoop.', price: 6.90, category: 'specialty', popular: true },
+                        { name: 'Organic Matcha Tonic', desc: 'Cold stone-ground matcha whisked into sparkling premium tonic water.', price: 6.50, category: 'specialty', popular: false },
+                        { name: 'Pistachio Cold Foam Cold Brew', desc: '18hr signature cold brew topped with salted pistachio milk foam.', price: 6.80, category: 'specialty', popular: true },
+                        { name: 'Golden Brewed Cascara', desc: 'Antioxidant rich dried coffee cherry steep tea with fresh lime slices.', price: 5.90, category: 'specialty', popular: false },
+                        { name: 'Signature Butter Croissant', desc: 'Light, 81-layered flaky pure French-butter golden pastry.', price: 4.80, category: 'bakery', popular: true },
+                        { name: 'Triple Chocolate Ganache Slice', desc: 'Rich 72% Ecuadorian cocoa chocolate layered velvet cake.', price: 7.50, category: 'bakery', popular: false },
+                        { name: 'Artisanal Berry Tart', desc: 'Crisp hand-molded shell filled with lemon-curd and fresh local berries.', price: 6.20, category: 'bakery', popular: false },
+                        { name: 'Espresso Infused Tiramisu', desc: 'Ladyfingers soaked inside Brew Haven single-estate espresso and sweet mascapone.', price: 7.90, category: 'bakery', popular: true }
+                    ],
+                    filteredItems() {
+                        return this.items.filter(item => {
+                            const matchTab = (this.currentTab === 'all' || item.category === this.currentTab);
+                            const matchSearch = item.name.toLowerCase().includes(this.searchQuery.toLowerCase()) || 
+                                                item.desc.toLowerCase().includes(this.searchQuery.toLowerCase());
+                            return matchTab && matchSearch;
+                        });
+                    }
+                }"
+            >
+                <!-- Controls and Search Layout -->
+                <div class="flex flex-col md:flex-row gap-6 justify-between items-center mb-10 pb-8 border-b border-coffee-800">
+                    <!-- Tab Buttons -->
+                    <div class="flex flex-wrap gap-2 p-1.5 bg-coffee-900 border border-coffee-800 rounded-full max-w-md w-full md:w-auto">
+                        <button 
+                            @click="currentTab = 'all'" 
+                            :class="currentTab === 'all' ? 'bg-primary text-coffee-950 font-bold' : 'text-stone-400 hover:text-stone-200'"
+                            class="flex-1 md:flex-none px-5 py-2.5 rounded-full text-xs uppercase tracking-wider transition-all duration-200"
+                        >
+                            All
+                        </button>
+                        <button 
+                            @click="currentTab = 'coffee'" 
+                            :class="currentTab === 'coffee' ? 'bg-primary text-coffee-950 font-bold' : 'text-stone-400 hover:text-stone-200'"
+                            class="flex-1 md:flex-none px-5 py-2.5 rounded-full text-xs uppercase tracking-wider transition-all duration-200"
+                        >
+                            Coffee
+                        </button>
+                        <button 
+                            @click="currentTab = 'specialty'" 
+                            :class="currentTab === 'specialty' ? 'bg-primary text-coffee-950 font-bold' : 'text-stone-400 hover:text-stone-200'"
+                            class="flex-1 md:flex-none px-5 py-2.5 rounded-full text-xs uppercase tracking-wider transition-all duration-200"
+                        >
+                            Specialty
+                        </button>
+                        <button 
+                            @click="currentTab = 'bakery'" 
+                            :class="currentTab === 'bakery' ? 'bg-primary text-coffee-950 font-bold' : 'text-stone-400 hover:text-stone-200'"
+                            class="flex-1 md:flex-none px-5 py-2.5 rounded-full text-xs uppercase tracking-wider transition-all duration-200"
+                        >
+                            Bakery
+                        </button>
+                    </div>
+
+                    <!-- Live Search Box -->
+                    <div class="relative w-full md:max-w-xs">
+                        <input 
+                            type="text" 
+                            x-model="searchQuery" 
+                            placeholder="Search catalog..." 
+                            class="w-full pl-10 pr-4 py-3 bg-coffee-900 border border-coffee-800 rounded-xl text-stone-200 text-sm placeholder-stone-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-200"
+                        >
+                        <i data-lucide="search" class="absolute left-3.5 top-3.5 h-4 w-4 text-stone-500"></i>
+                    </div>
+                </div>
+
+                <!-- Live Results Area -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+                    <template x-for="item in filteredItems()" :key="item.name">
+                        <div class="flex justify-between items-start gap-4 group p-3.5 hover:bg-coffee-900/40 rounded-xl border border-transparent hover:border-coffee-850/50 transition-all duration-300">
+                            <div class="flex-1">
+                                <div class="flex items-baseline gap-2">
+                                    <h4 class="font-playfair text-lg font-bold text-stone-100 group-hover:text-primary transition-colors" x-text="item.name"></h4>
+                                    <!-- Dashed line connecting header & pricing -->
+                                    <div class="flex-1 border-b border-dashed border-stone-800 mx-2"></div>
+                                    <span class="font-bold text-primary shrink-0" x-text="'$' + item.price.toFixed(2)"></span>
+                                </div>
+                                <p class="text-xs text-stone-400 mt-1.5 leading-relaxed max-w-xl" x-text="item.desc"></p>
+                                <div class="flex gap-2 items-center mt-3">
+                                    <template x-if="item.popular">
+                                        <span class="text-[9px] uppercase tracking-widest bg-primary/10 text-primary border border-primary/20 font-bold px-2 py-0.5 rounded">Popular Choice</span>
+                                    </template>
+                                    <span class="text-[9px] uppercase tracking-widest bg-coffee-800 text-stone-400 font-bold px-2 py-0.5 rounded" x-text="item.category"></span>
+                                </div>
+                            </div>
+                            <button 
+                                @click="showToast(item.name + ' queued for takeaway!');"
+                                class="shrink-0 p-2.5 bg-coffee-900 hover:bg-primary hover:text-coffee-950 border border-coffee-800 hover:border-primary text-primary rounded-xl transition-all duration-300 shadow-sm"
+                            >
+                                <i data-lucide="plus" class="h-4.5 w-4.5"></i>
+                            </button>
+                        </div>
+                    </template>
+                    
+                    <!-- Search Not Found Fallback -->
+                    <div x-show="filteredItems().length === 0" class="col-span-full py-16 text-center border border-dashed border-coffee-800 rounded-2xl" x-cloak>
+                        <i data-lucide="compass" class="h-10 w-10 text-stone-600 mx-auto mb-3"></i>
+                        <h4 class="font-playfair text-xl font-bold text-stone-300">No Drinks Sighted</h4>
+                        <p class="text-sm text-stone-500 mt-1">Refine your search parameters or try changing the active category tab.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section id="offers" class="py-24 bg-coffee-900 border-y border-coffee-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.3em] text-primary font-bold">Exclusive Benefits</span>
+                <h2 class="font-playfair text-3xl sm:text-5xl font-bold tracking-tight text-stone-50 mt-3">
+                    Limited Seasonal Offers
+                </h2>
+                <p class="text-stone-400 mt-4">
+                    Claim active promo passes and copy unique digital codes for immediate discounts inside our coffee shop checkouts.
+                </p>
+            </div>
+
+            <!-- Offers Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Offer Card 1 -->
+                <div 
+                    x-data="{ copied: false, code: 'HAVENEARLY20' }"
+                    class="bg-gradient-to-br from-coffee-800 to-coffee-950 border border-primary/20 hover:border-primary/50 rounded-2xl p-6 sm:p-8 flex flex-col justify-between premium-glow relative overflow-hidden"
+                >
+                    <!-- Background aesthetic badge -->
+                    <div class="absolute -bottom-10 -right-10 text-stone-850 font-playfair text-9xl font-extrabold select-none opacity-5 pointer-events-none">20%</div>
+                    
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 bg-primary/15 text-primary border border-primary/30 rounded-full text-xs uppercase tracking-widest font-bold">Early Bird special</span>
+                            <span class="text-xs text-stone-500 font-bold uppercase tracking-wider">EXP: July 31, 2026</span>
+                        </div>
+                        <h3 class="font-playfair text-2xl sm:text-3xl font-bold text-stone-100 mb-2">20% Off Artisanal Brews</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed mb-6">Enjoy significant savings on any single-estate drip coffee or espresso flight before 9:00 AM, Monday through Friday.</p>
+                    </div>
+
+                    <div class="bg-coffee-950 p-4 rounded-xl border border-coffee-800 flex items-center justify-between">
+                        <div>
+                            <p class="text-[10px] text-stone-500 uppercase tracking-widest font-bold">Promo Checkout Code</p>
+                            <span class="text-sm font-bold text-stone-200 tracking-wider" x-text="code"></span>
+                        </div>
+                        <button 
+                            @click="
+                                let tempInput = document.createElement('input');
+                                tempInput.value = code;
+                                document.body.appendChild(tempInput);
+                                tempInput.select();
+                                document.execCommand('copy');
+                                document.body.removeChild(tempInput);
+                                copied = true;
+                                showToast('Code HAVENEARLY20 copied successfully!');
+                                setTimeout(() => copied = false, 3000);
+                            "
+                            class="px-4 py-2 bg-coffee-850 hover:bg-primary hover:text-coffee-950 text-stone-300 rounded-lg text-xs font-bold transition flex items-center gap-1.5"
+                        >
+                            <i :data-lucide="copied ? 'check' : 'copy'" class="h-3.5 w-3.5"></i>
+                            <span x-text="copied ? 'Copied' : 'Copy'"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Offer Card 2 -->
+                <div 
+                    x-data="{ copied: false, code: 'SWEETPAIR' }"
+                    class="bg-gradient-to-br from-coffee-800 to-coffee-950 border border-primary/20 hover:border-primary/50 rounded-2xl p-6 sm:p-8 flex flex-col justify-between premium-glow relative overflow-hidden"
+                >
+                    <!-- Background aesthetic badge -->
+                    <div class="absolute -bottom-10 -right-10 text-stone-850 font-playfair text-9xl font-extrabold select-none opacity-5 pointer-events-none">FREE</div>
+                    
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 bg-primary/15 text-primary border border-primary/30 rounded-full text-xs uppercase tracking-widest font-bold">Afternoon Sweet</span>
+                            <span class="text-xs text-stone-500 font-bold uppercase tracking-wider">EXP: July 31, 2026</span>
+                        </div>
+                        <h3 class="font-playfair text-2xl sm:text-3xl font-bold text-stone-100 mb-2">Free Classic Pastry</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed mb-6">Receive one complimentary freshly baked French Butter Croissant or Macaron plate with any purchase of a Grande/Venti signature beverage.</p>
+                    </div>
+
+                    <div class="bg-coffee-950 p-4 rounded-xl border border-coffee-800 flex items-center justify-between">
+                        <div>
+                            <p class="text-[10px] text-stone-500 uppercase tracking-widest font-bold">Promo Checkout Code</p>
+                            <span class="text-sm font-bold text-stone-200 tracking-wider" x-text="code"></span>
+                        </div>
+                        <button 
+                            @click="
+                                let tempInput = document.createElement('input');
+                                tempInput.value = code;
+                                document.body.appendChild(tempInput);
+                                tempInput.select();
+                                document.execCommand('copy');
+                                document.body.removeChild(tempInput);
+                                copied = true;
+                                showToast('Code SWEETPAIR copied successfully!');
+                                setTimeout(() => copied = false, 3000);
+                            "
+                            class="px-4 py-2 bg-coffee-850 hover:bg-primary hover:text-coffee-950 text-stone-300 rounded-lg text-xs font-bold transition flex items-center gap-1.5"
+                        >
+                            <i :data-lucide="copied ? 'check' : 'copy'" class="h-3.5 w-3.5"></i>
+                            <span x-text="copied ? 'Copied' : 'Copy'"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Lightboxed Ambiance Gallery -->
+    <section id="gallery" class="py-24 bg-coffee-950 overflow-hidden" x-data="{ activeImage: null }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.3em] text-primary font-bold">Ambiance Gallery</span>
+                <h2 class="font-playfair text-3xl sm:text-5xl font-bold tracking-tight text-stone-50 mt-3">
+                    A Glimpse Into the Sanctuary
+                </h2>
+                <p class="text-stone-400 mt-4">
+                    Look inside our dark micro-roastery workspace, comfortable leather seating options, and pristine barista preparation counters.
+                </p>
+            </div>
+
+            <!-- Gallery Grid with live Lightbox Modal -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="group relative overflow-hidden rounded-2xl h-64 cursor-pointer" @click="activeImage = 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=80'">
+                    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80" alt="Roastery equipment" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-coffee-950/45 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <i data-lucide="maximize-2" class="h-8 w-8 text-primary"></i>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl h-64 cursor-pointer" @click="activeImage = 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80'">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80" alt="Elegant seating" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-coffee-950/45 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <i data-lucide="maximize-2" class="h-8 w-8 text-primary"></i>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl h-64 cursor-pointer" @click="activeImage = 'https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&w=1200&q=80'">
+                    <img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&w=600&q=80" alt="Fresh espresso pull" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-coffee-950/45 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <i data-lucide="maximize-2" class="h-8 w-8 text-primary"></i>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl h-64 cursor-pointer" @click="activeImage = 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=80'">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" alt="Rustic coffee tables" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-coffee-950/45 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <i data-lucide="maximize-2" class="h-8 w-8 text-primary"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lightbox Modal container -->
+            <div 
+                x-show="activeImage !== null" 
+                x-transition:enter="transition ease-out duration-300"
+                x-transition:enter-start="opacity-0"
+                x-transition:enter-end="opacity-100"
+                x-transition:leave="transition ease-in duration-200"
+                x-transition:leave-start="opacity-100"
+                x-transition:leave-end="opacity-0"
+                @click="activeImage = null"
+                @keydown.escape.window="activeImage = null"
+                class="fixed inset-0 z-50 bg-coffee-950/95 flex items-center justify-center p-4"
+                x-cloak
+            >
+                <button class="absolute top-6 right-6 text-stone-200 hover:text-primary transition p-2" aria-label="Close Lightbox">
+                    <i data-lucide="x" class="h-8 w-8"></i>
+                </button>
+                <img 
+                    :src="activeImage" 
+                    alt="Lightbox Preview" 
+                    class="max-w-full max-h-[85vh] rounded-xl object-contain shadow-2xl border border-coffee-800"
+                    @click.stop
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Reviews Section -->
+    <section id="reviews" class="py-24 bg-coffee-900 border-y border-coffee-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.3em] text-primary font-bold">The Community Voice</span>
+                <h2 class="font-playfair text-3xl sm:text-5xl font-bold tracking-tight text-stone-50 mt-3">
+                    Sanctuary Reviews
+                </h2>
+            </div>
+
+            <!-- Interactive Slider Panel -->
+            <div 
+                x-data="{ 
+                    currentIdx: 0,
+                    reviews: [
+                        { name: 'Sarah Kensington', role: 'Architect & Designer', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&h=200&q=80', quote: 'Brew Haven is my absolute escape. The lighting is perfectly dimmed to preserve focus, the coffee is incredibly clean with no harsh bitterness, and the baristas understand proper milk ratios better than anyone.' },
+                        { name: 'Liam Sterling', role: 'Writer & Journalist', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=80', quote: 'Finding organic, single-estate Ethiopian roasts extracted with this level of accuracy is highly rare. I draft my articles from the back leather couch corner twice weekly. Outstanding sanctuary.' },
+                        { name: 'Emily Thorne', role: 'App Developer', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=80', quote: 'Their custom brew builder tool on the website saves my setup so I can order ahead easily during morning commutes. The rosemary cardamom cold brew is a masterpiece of modern beverage creation!' }
+                    ],
+                    next() { this.currentIdx = (this.currentIdx + 1) % this.reviews.length; },
+                    prev() { this.currentIdx = (this.currentIdx - 1 + this.reviews.length) % this.reviews.length; }
+                }"
+                class="max-w-4xl mx-auto relative px-4"
+            >
+                <!-- Carousel Container -->
+                <div class="relative overflow-hidden min-h-[250px] sm:min-h-[200px] flex items-center">
+                    <template x-for="(review, idx) in reviews" :key="idx">
+                        <div 
+                            x-show="currentIdx === idx"
+                            x-transition:enter="transition ease-out duration-300 absolute w-full"
+                            x-transition:enter-start="opacity-0 translate-x-8"
+                            x-transition:enter-end="opacity-100 translate-x-0"
+                            x-transition:leave="transition ease-in duration-200 absolute w-full"
+                            x-transition:leave-start="opacity-100 translate-x-0"
+                            x-transition:leave-end="opacity-0 -translate-x-8"
+                            class="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left"
+                        >
+                            <img :src="review.avatar" alt="Avatar image" class="w-20 h-20 rounded-full object-cover border-2 border-primary/40 shrink-0">
+                            <div>
+                                <div class="flex items-center justify-center sm:justify-start gap-1 text-primary mb-2">
+                                    <template x-for="i in 5" :key="i">
+                                        <i data-lucide="star" class="h-4 w-4 fill-primary text-primary"></i>
+                                    </template>
+                                </div>
+                                <p class="font-playfair text-lg sm:text-xl italic text-stone-200 leading-relaxed font-light" x-text="'&ldquo;' + review.quote + '&rdquo;'"></p>
+                                <div class="mt-4">
+                                    <h5 class="text-sm font-bold text-stone-100" x-text="review.name"></h5>
+                                    <p class="text-xs text-stone-400" x-text="review.role"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Slider Arrows -->
+                <div class="flex justify-center sm:justify-end items-center gap-3 mt-8">
+                    <button @click="prev()" class="p-2.5 bg-coffee-950 hover:bg-primary hover:text-coffee-950 border border-coffee-800 rounded-full transition text-primary" aria-label="Previous Review">
+                        <i data-lucide="arrow-left" class="h-4 w-4"></i>
+                    </button>
+                    <button @click="next()" class="p-2.5 bg-coffee-950 hover:bg-primary hover:text-coffee-950 border border-coffee-800 rounded-full transition text-primary" aria-label="Next Review">
+                        <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive FAQs Section -->
+    <section id="faqs" class="py-24 bg-coffee-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.3em] text-primary font-bold">Inquiries</span>
+                <h2 class="font-playfair text-3xl sm:text-5xl font-bold tracking-tight text-stone-50 mt-3">
+                    Frequently Asked
+                </h2>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div 
+                x-data="{ activeFAQ: 1 }"
+                class="max-w-3xl mx-auto space-y-4"
+            >
+                <!-- Question 1 -->
+                <div class="bg-coffee-900 border border-coffee-800 rounded-xl overflow-hidden">
+                    <button 
+                        @click="activeFAQ = (activeFAQ === 1 ? null : 1)"
+                        class="w-full text-left px-6 py-4.5 flex items-center justify-between gap-4 focus:outline-none"
+                    >
+                        <span class="font-playfair text-base sm:text-lg font-bold text-stone-200">What is the exact roasting philosophy you utilize?</span>
+                        <i :class="activeFAQ === 1 ? 'rotate-180 text-primary' : 'text-stone-400'" class="h-5 w-5 transform transition-transform" data-lucide="chevron-down"></i>
+                    </button>
+                    <div 
+                        x-show="activeFAQ === 1" 
+                        x-collapse
+                        class="px-6 pb-5 pt-1 text-sm text-stone-400 leading-relaxed border-t border-coffee-850"
+                        x-cloak
+                    >
+                        We approach roasting as a balance of chemistry and intuition. Instead of dark roasting until flavor organic compound elements break down, we micro-roast in-house to preserve the origin character of our direct-trade coffee beans. This results in cleaner extractions, natural sugars, and brighter stone-fruit acidity.
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="bg-coffee-900 border border-coffee-800 rounded-xl overflow-hidden">
+                    <button 
+                        @click="activeFAQ = (activeFAQ === 2 ? null : 2)"
+                        class="w-full text-left px-6 py-4.5 flex items-center justify-between gap-4 focus:outline-none"
+                    >
+                        <span class="font-playfair text-base sm:text-lg font-bold text-stone-200">Are there spaces equipped for focus and remote work?</span>
+                        <i :class="activeFAQ === 2 ? 'rotate-180 text-primary' : 'text-stone-400'" class="h-5 w-5 transform transition-transform" data-lucide="chevron-down"></i>
+                    </button>
+                    <div 
+                        x-show="activeFAQ === 2" 
+                        x-collapse
+                        class="px-6 pb-5 pt-1 text-sm text-stone-400 leading-relaxed border-t border-coffee-850"
+                        x-cloak
+                    >
+                        Absolutely. The back of the Brew Haven sanctuary features comfortable, deep leather reading booths equipped with fast, complimentary fiber optic internet and easily accessible power sources at every table. We ask guests to use headphones out of respect for fellow writers and remote workers.
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="bg-coffee-900 border border-coffee-800 rounded-xl overflow-hidden">
+                    <button 
+                        @click="activeFAQ = (activeFAQ === 3 ? null : 3)"
+                        class="w-full text-left px-6 py-4.5 flex items-center justify-between gap-4 focus:outline-none"
+                    >
+                        <span class="font-playfair text-base sm:text-lg font-bold text-stone-200">Do you offer vegan milk alternatives or gluten-free pastries?</span>
+                        <i :class="activeFAQ === 3 ? 'rotate-180 text-primary' : 'text-stone-400'" class="h-5 w-5 transform transition-transform" data-lucide="chevron-down"></i>
+                    </button>
+                    <div 
+                        x-show="activeFAQ === 3" 
+                        x-collapse
+                        class="px-6 pb-5 pt-1 text-sm text-stone-400 leading-relaxed border-t border-coffee-850"
+                        x-cloak
+                    >
+                        Yes, we pride ourselves on accessibility. We carry premium Minor Figures Oat Milk, Organic Almond Milk, and Coconut Milk. Our bakery counter has fresh daily vegan sweet treats and gluten-free pastries prepared in an independent dedicated baking facility to guarantee no cross-contamination.
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="bg-coffee-900 border border-coffee-800 rounded-xl overflow-hidden">
+                    <button 
+                        @click="activeFAQ = (activeFAQ === 4 ? null : 4)"
+                        class="w-full text-left px-6 py-4.5 flex items-center justify-between gap-4 focus:outline-none"
+                    >
+                        <span class="font-playfair text-base sm:text-lg font-bold text-stone-200">How do your table reservations and Order Ahead tools work?</span>
+                        <i :class="activeFAQ === 4 ? 'rotate-180 text-primary' : 'text-stone-400'" class="h-5 w-5 transform transition-transform" data-lucide="chevron-down"></i>
+                    </button>
+                    <div 
+                        x-show="activeFAQ === 4" 
+                        x-collapse
+                        class="px-6 pb-5 pt-1 text-sm text-stone-400 leading-relaxed border-t border-coffee-850"
+                        x-cloak
+                    >
+                        You can secure table placements or order drink configurations using our simple digital modules integrated into the website. No accounts are required. Standard orders generate immediate recipes sent to the baristas, and seats are held with zero booking charges.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="py-24 bg-coffee-900 border-t border-coffee-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+                
+                <!-- Info Section -->
+                <div class="lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.3em] text-primary font-bold">Come Visit Us</span>
+                        <h2 class="font-playfair text-3xl sm:text-5xl font-bold tracking-tight text-stone-50 mt-3 mb-6">
+                            Connect With Our Sanctuary
+                        </h2>
+                        <p class="text-stone-400 leading-relaxed font-light mb-8">
+                            Our team is here to roast, brew, and make your café experience unforgettable. Drop us a note or walk in during operational windows.
+                        </p>
+
+                        <!-- Detail cards -->
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4 p-4 bg-coffee-950 border border-coffee-800 rounded-xl">
+                                <i data-lucide="map-pin" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                                <div>
+                                    <h4 class="font-bold text-stone-200 text-sm">Our Sanctuary Address</h4>
+                                    <p class="text-xs text-stone-400 mt-1">482 Espresso Heights, Suite 10, Downtown Core</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-4 bg-coffee-950 border border-coffee-800 rounded-xl">
+                                <i data-lucide="phone" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                                <div>
+                                    <h4 class="font-bold text-stone-200 text-sm">Direct Telephone Line</h4>
+                                    <p class="text-xs text-stone-400 mt-1">+1 (555) 397-7377 (EXPRESSO)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-4 bg-coffee-950 border border-coffee-800 rounded-xl">
+                                <i data-lucide="mail" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                                <div>
+                                    <h4 class="font-bold text-stone-200 text-sm">Digital Support Correspondence</h4>
+                                    <p class="text-xs text-stone-400 mt-1">curator@brewhavensanctuary.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-8 border-t border-coffee-850">
+                        <p class="text-xs text-stone-500">For franchise queries or corporate events, email our management desk directly.</p>
+                    </div>
+                </div>
+
+                <!-- Live Message Contact Form with immediate feedback -->
+                <div class="lg:col-span-7 bg-coffee-950 border border-coffee-800 p-6 sm:p-8 rounded-2xl premium-glow">
+                    <h3 class="font-playfair text-2xl font-bold text-stone-100 mb-6">Drop Us a Message</h3>
+                    
+                    <form 
+                        x-data="{ 
+                            name: '', 
+                            email: '', 
+                            subject: 'Feedback',
+                            msg: '',
+                            validate() {
+                                if(!this.name || !this.email || !this.msg) return false;
+                                return true;
+                            }
+                        }"
+                        @submit.prevent="
+                            if(validate()){
+                                showToast('Thank you ' + name + '! Your message regarding ' + subject + ' has been sent.');
+                                name = ''; email = ''; msg = '';
+                            } else {
+                                showToast('Please fill all validation inputs.');
+                            }
+                        "
+                        class="space-y-4"
+                    >
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs uppercase tracking-widest font-bold text-stone-400 mb-2">Name</label>
+                                <input type="text" x-model="name" required class="w-full bg-coffee-900 border border-coffee-800 focus:border-primary focus:ring-1 focus:ring-primary rounded-xl px-4 py-3 text-sm text-stone-200 focus:outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-widest font-bold text-stone-400 mb-2">Email Address</label>
+                                <input type="email" x-model="email" required class="w-full bg-coffee-900 border border-coffee-800 focus:border-primary focus:ring-1 focus:ring-primary rounded-xl px-4 py-3 text-sm text-stone-200 focus:outline-none transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest font-bold text-stone-400 mb-2">Subject</label>
+                            <select x-model="subject" class="w-full bg-coffee-900 border border-coffee-800 focus:border-primary focus:ring-1 focus:ring-primary rounded-xl px-4 py-3 text-sm text-stone-200 focus:outline-none transition">
+                                <option value="Feedback">General Feedback</option>
+                                <option value="Inquiry">Custom Bean Catering</option>
+                                <option value="Careers">Employment Opportunities</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest font-bold text-stone-400 mb-2">Your Thoughts</label>
+                            <textarea x-model="msg" rows="4" required class="w-full bg-coffee-900 border border-coffee-800 focus:border-primary focus:ring-1 focus:ring-primary rounded-xl px-4 py-3 text-sm text-stone-200 focus:outline-none transition"></textarea>
+                        </div>
+
+                        <button 
+                            type="submit" 
+                            class="w-full py-4 rounded-xl bg-primary text-coffee-950 font-bold text-sm tracking-wider uppercase hover:bg-primary-light transition shadow-lg shadow-primary/10"
+                        >
+                            Transmit Message
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Map & Working Hours Section -->
+    <section class="py-16 bg-coffee-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Working Hours Table -->
+                <div class="lg:col-span-5 bg-coffee-900 border border-coffee-800 rounded-2xl p-6 sm:p-8">
+                    <h3 class="font-playfair text-2xl font-bold text-stone-100 mb-6 flex items-center gap-2">
+                        <i data-lucide="clock" class="text-primary h-6 w-6"></i>
+                        <span>Operating Schedule</span>
+                    </h3>
+                    <div class="space-y-3.5">
+                        <div class="flex justify-between items-center text-sm pb-2 border-b border-coffee-850">
+                            <span class="text-stone-400 font-medium">Monday - Thursday</span>
+                            <span class="text-stone-200 font-bold">6:00 AM - 9:00 PM</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm pb-2 border-b border-coffee-850">
+                            <span class="text-stone-400 font-medium">Friday</span>
+                            <span class="text-stone-200 font-bold">6:00 AM - 11:00 PM</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm pb-2 border-b border-coffee-850">
+                            <span class="text-stone-400 font-medium">Saturday</span>
+                            <span class="text-stone-200 font-bold">7:00 AM - 11:00 PM</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-stone-400 font-medium">Sunday</span>
+                            <span class="text-primary font-bold">8:00 AM - 8:00 PM</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 p-4 bg-primary/5 border border-primary/20 rounded-xl">
+                        <p class="text-xs text-stone-300 leading-relaxed font-light">
+                            <strong>Note:</strong> Roasters run continuously on Tuesdays and Fridays. Come watch the sorting live between 1:00 PM and 3:00 PM.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Google Maps Embed Filtered Dark Mode -->
+                <div class="lg:col-span-7 h-80 rounded-2xl overflow-hidden border border-coffee-800 shadow-xl relative">
+                    <div class="absolute inset-0 pointer-events-none border border-coffee-800 rounded-2xl z-10"></div>
+                    <!-- Embed filtered with dark overlay tricks for seamless UI styling -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.6175404558097!2d-73.98785312343204!3d40.748440471389274!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" 
+                        title="Brew Haven Downtown Map Location"
+                        class="w-full h-full border-0 filter invert grayscale brightness-[0.45] contrast-[1.2]" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                    ></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-coffee-950 border-t border-coffee-850 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <!-- Brand Info Column -->
+                <div>
+                    <a href="#" class="flex items-center gap-2.5 mb-5">
+                        <span class="p-2.5 bg-gradient-to-br from-primary-dark to-coffee-800 rounded-xl">
+                            <i data-lucide="coffee" class="h-5 w-5 text-primary"></i>
+                        </span>
+                        <span class="font-playfair text-xl font-bold tracking-wider text-stone-50">BREW HAVEN</span>
+                    </a>
+                    <p class="text-xs text-stone-400 leading-relaxed mb-6 font-light">
+                        Artisanal direct-trade roasters and comfortable work-spaces tailored for focus and refined flavor exploration.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <a href="#" class="p-2 bg-coffee-900 hover:bg-primary hover:text-coffee-950 rounded-lg text-primary transition" aria-label="Instagram">
+                            <i data-lucide="instagram" class="h-4.5 w-4.5"></i>
+                        </a>
+                        <a href="#" class="p-2 bg-coffee-900 hover:bg-primary hover:text-coffee-950 rounded-lg text-primary transition" aria-label="Facebook">
+                            <i data-lucide="facebook" class="h-4.5 w-4.5"></i>
+                        </a>
+                        <a href="#" class="p-2 bg-coffee-900 hover:bg-primary hover:text-coffee-950 rounded-lg text-primary transition" aria-label="Twitter">
+                            <i data-lucide="twitter" class="h-4.5 w-4.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Fast Links -->
+                <div>
+                    <h4 class="text-sm font-bold text-stone-200 uppercase tracking-widest mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-xs text-stone-400 font-light">
+                        <li><a href="#about" class="hover:text-primary transition">Our Heritage Story</a></li>
+                        <li><a href="#custom-brew" class="hover:text-primary transition">Live Brew Builder</a></li>
+                        <li><a href="#featured" class="hover:text-primary transition">House Specialty Blends</a></li>
+                        <li><a href="#menu" class="hover:text-primary transition">Full Artisanal Menu</a></li>
+                    </ul>
+                </div>
+
+                <!-- Sanctuary Legal -->
+                <div>
+                    <h4 class="text-sm font-bold text-stone-200 uppercase tracking-widest mb-4">Inquiries</h4>
+                    <ul class="space-y-2.5 text-xs text-stone-400 font-light">
+                        <li><a href="#contact" class="hover:text-primary transition">Directions & Hours</a></li>
+                        <li><a href="#faqs" class="hover:text-primary transition">Help & Support FAQs</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Franchising Operations</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Privacy Policy / Terms</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter sign up -->
+                <div x-data="{ email: '' }">
+                    <h4 class="text-sm font-bold text-stone-200 uppercase tracking-widest mb-4">Join our Roastery List</h4>
+                    <p class="text-xs text-stone-400 mb-4 leading-relaxed font-light">Get alerted when fresh micro-lots arrive or private cupping sessions launch.</p>
+                    
+                    <form 
+                        @submit.prevent="
+                            if(email){
+                                showToast('Subscribed! Check email ' + email + ' for sweet welcome gifts.');
+                                email = '';
+                            }
+                        "
+                        class="flex gap-2"
+                    >
+                        <input 
+                            type="email" 
+                            x-model="email" 
+                            placeholder="Enter email address..." 
+                            required 
+                            class="flex-1 bg-coffee-900 border border-coffee-800 rounded-lg px-3 py-2 text-xs text-stone-200 placeholder-stone-600 focus:outline-none focus:border-primary"
+                        >
+                        <button type="submit" class="px-3 py-2 bg-primary hover:bg-primary-light text-coffee-950 rounded-lg text-xs font-extrabold transition shrink-0">
+                            Join
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <hr class="border-coffee-850 my-8">
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-stone-500 font-light">
+                <p>&copy; 2026 Brew Haven Specialty Roasters Inc. All rights reserved globally.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-primary transition">Sitemap</a>
+                    <a href="#" class="hover:text-primary transition">Accessibility Standards</a>
+                    <a href="#" class="hover:text-primary transition">Cookie Control</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: RESERVATION TABLE MODAL -->
+    <div 
+        x-show="activeModal === 'reserve'" 
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 scale-95"
+        x-transition:enter-end="opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100 scale-100"
+        x-transition:leave-end="opacity-0 scale-95"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-coffee-950/80 backdrop-blur-sm"
+        x-cloak
+    >
+        <div class="bg-coffee-900 border border-coffee-800 rounded-2xl p-6 sm:p-8 w-full max-w-md relative shadow-2xl" @click.stop>
+            <button @click="activeModal = null" class="absolute top-4 right-4 text-stone-400 hover:text-stone-200 transition" aria-label="Close Modal">
+                <i data-lucide="x" class="h-6 w-6"></i>
+            </button>
+            
+            <h3 class="font-playfair text-2xl font-bold text-stone-100 mb-2">Book a Premium Table</h3>
+            <p class="text-xs text-stone-400 mb-6">Secure a curated booth spot with high speed fiber access and fresh power bays.</p>
+
+            <form 
+                x-data="{ name: '', guests: 2, date: '', time: '' }"
+                @submit.prevent="
+                    showToast('Success! Seat booked for ' + name + ' on ' + date + ' at ' + time + '. See you soon!');
+                    activeModal = null;
+                "
+                class="space-y-4"
+            >
+                <div>
+                    <label class="block text-xs uppercase tracking-widest font-bold text-stone-400 mb-2">Full Name</label>
+                    <input type="text" x-model="name" required class="w-full bg-coffee-950 border border-coffee-800 rounded-xl px-4 py-2.5 text-sm text-stone-200 focus:outline-none focus:border-primary">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-bold text-stone-400 mb-2">Date</label>
+                        <input type="date" x-model="date" required class="w-full bg-coffee-950 border border-coffee-800 rounded-xl px-4 py-2.5 text-sm text-stone-200 focus:outline-none focus:border-primary">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-bold text-stone-400 mb-2">Arrival Time</label>
+                        <input type="time" x-model="time" required class="w-full bg-coffee-950 border border-coffee-800 rounded-xl px-4 py-2.5 text-sm text-stone-200 focus:outline-none focus:border-primary">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-widest font-bold text-stone-400 mb-2">Party Size</label>
+                    <select x-model="guests" class="w-full bg-coffee-950 border border-coffee-800 rounded-xl px-4 py-2.5 text-sm text-stone-200 focus:outline-none focus:border-primary">
+                        <option value="1">1 Person (Quiet Focus Pod)</option>
+                        <option value="2" selected>2 People (Cozy Leather Stall)</option>
+                        <option value="4">4 People (Spacious Meeting Hub)</option>
+                        <option value="6">6 People (Executive Boardroom Lounge)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 bg-primary hover:bg-primary-light text-coffee-950 font-extrabold text-sm uppercase tracking-wider rounded-xl transition shadow-xl shadow-primary/20">
+                    Confirm Seat Hold
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: ORDER AHEAD TAKEAWAY MODAL -->
+    <div 
+        x-show="activeModal === 'order-ahead'" 
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 scale-95"
+        x-transition:enter-end="opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100 scale-100"
+        x-transition:leave-end="opacity-0 scale-95"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-coffee-950/80 backdrop-blur-sm"
+        x-cloak
+    >
+        <div class="bg-coffee-900 border border-coffee-800 rounded-2xl p-6 sm:p-8 w-full max-w-md relative shadow-2xl" @click.stop>
+            <button @click="activeModal = null" class="absolute top-4 right-4 text-stone-400 hover:text-stone-200 transition" aria-label="Close Modal">
+                <i data-lucide="x" class="h-6 w-6"></i>
+            </button>
+            
+            <h3 class="font-playfair text-2xl font-bold text-stone-100 mb-2">Order Ahead Takeaway</h3>
+            <p class="text-xs text-stone-400 mb-6">Skip the physical waiting line. Your order will be placed dynamically in our espresso machine queue.</p>
+
+            <form 
+                x-data="{ name: '', drink: 'Gold Honey Latte', prepTime: '15 Minutes' }"
+                @submit.prevent="
+                    showToast('Splendid! Baristas are preparing your ' + drink + ' for ' + name + ' in ' + prepTime + '!');
+                    activeModal = null;
+                "
+                class="space-y-4"
+            >
+                <div>
+                    <label class="block text-xs uppercase tracking-widest font-bold text-stone-400 mb-2">Your Name</label>
+                    <input type="text" x-model="name" required class="w-full bg-coffee-950 border border-coffee-800 rounded-xl px-4 py-2.5 text-sm text-stone-200 focus:outline-none focus:border-primary">
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-widest font-bold text-stone-400 mb-2">Select Drink</label>
+                    <select x-model="drink" class="w-full bg-coffee-950 border border-coffee-800 rounded-xl px-4 py-2.5 text-sm text-stone-200 focus:outline-none focus:border-primary">
+                        <option value="Gold Honey Latte">Gold Honey Latte ($6.50)</option>
+                        <option value="Herb Rose Brew">Herb Rose Brew ($6.80)</option>
+                        <option value="Bourbon Macchiato">Bourbon Macchiato ($7.20)</option>
+                        <option value="Pure Double Espresso">Pure Double Espresso ($4.20)</option>
+                        <option value="House Flat White">House Flat White ($5.50)</option>
+                        <option value="Signature Butter Croissant">Signature Butter Croissant ($4.80)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-widest font-bold text-stone-400 mb-2">Pickup Timeframe</label>
+                    <select x-model="prepTime" class="w-full bg-coffee-950 border border-coffee-800 rounded-xl px-4 py-2.5 text-sm text-stone-200 focus:outline-none focus:border-primary">
+                        <option value="10 Minutes">Pickup in 10 Minutes</option>
+                        <option value="20 Minutes">Pickup in 20 Minutes</option>
+                        <option value="30 Minutes">Pickup in 30 Minutes</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 bg-primary hover:bg-primary-light text-coffee-950 font-extrabold text-sm uppercase tracking-wider rounded-xl transition shadow-xl shadow-primary/20">
+                    Queue Takeaway Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- GLOBAL NOTIFICATION TOAST -->
+    <div 
+        x-show="successToast !== ''" 
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 translate-y-4"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 translate-y-4"
+        class="fixed bottom-6 right-6 z-50 bg-coffee-900 border border-primary text-stone-100 px-5 py-4 rounded-xl shadow-2xl flex items-center gap-3.5 max-w-sm"
+        x-cloak
+    >
+        <span class="p-1.5 bg-primary/15 rounded-lg text-primary">
+            <i data-lucide="bell" class="h-5 w-5"></i>
+        </span>
+        <div>
+            <p class="text-xs text-primary font-bold uppercase tracking-wider leading-none">System Notification</p>
+            <p class="text-xs text-stone-300 mt-1" x-text="successToast"></p>
+        </div>
+    </div>
+
+    <!-- Execute Lucide Icon Creation script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
