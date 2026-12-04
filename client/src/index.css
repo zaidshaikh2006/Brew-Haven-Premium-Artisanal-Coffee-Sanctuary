@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0e0b09;
+}
+::-webkit-scrollbar-thumb {
+  background: #231d19;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a880;
+}
+
+.premium-glow {
+  box-shadow: 0 0 30px rgba(197, 168, 128, 0.15);
+}
+
+.premium-border-glow {
+  border-color: rgba(197, 168, 128, 0.2);
+  transition: all 0.35s ease;
+}
+
+.premium-border-glow:hover {
+  border-color: rgba(197, 168, 128, 0.65);
+  box-shadow: 0 0 18px rgba(197, 168, 128, 0.22);
+}
